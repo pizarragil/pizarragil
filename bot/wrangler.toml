@@ -2,5 +2,5 @@ name = "pizarragil-bot"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
 
-# Los secretos (token de Telegram, token de Vikunja, secreto del webhook)
-# NO van aquí: se guardan con `wrangler secret put` (ver README del bot).
+# Los secretos (token de Telegram, token y dirección de Vikunja, secreto del
+# webhook) NO van aquí: se guardan con `wrangler secret put` (ver README del bot).

@@ -1,13 +1,15 @@
 // Pizarrín, el bot de Telegram del equipo.
-// Paso 4: comprueba el secreto del webhook, ignora todo lo que no venga de
-// nuestro grupo y responde a /ayuda.
+// Comprueba el secreto del webhook, ignora todo lo que no venga de nuestro
+// grupo y responde a /ayuda y /tareas.
 
-// Secretos de Wrangler (nunca en archivos del repo).
-interface Env {
+import { ErrorVikunja, leerColumnas, type EntornoVikunja } from "./vikunja";
+import { textosDeTareas } from "./tareas";
+
+// Secretos de Wrangler (nunca en archivos del repo) y variables de wrangler.toml.
+interface Env extends EntornoVikunja {
   TELEGRAM_BOT_TOKEN: string;
   TELEGRAM_WEBHOOK_SECRET: string;
   TELEGRAM_CHAT_ID: string;
-  VIKUNJA_TOKEN: string; // se usará en los siguientes pasos
 }
 
 // Usuario del bot, para aceptar «/ayuda@pizarragil_bot» y rechazar el de otros bots.
@@ -26,8 +28,9 @@ const TEXTO_AYUDA = [
   "",
   "Comandos disponibles:",
   "/ayuda — muestra esta ayuda",
+  "/tareas — lista las tareas abiertas por columna (Por hacer, En curso, Bloqueado), con su número del tablero",
   "",
-  "Pronto: /tareas, /nueva, /encurso, /bloqueado y /hecho.",
+  "Pronto: /nueva, /encurso, /bloqueado y /hecho.",
 ].join("\n");
 
 // Compara dos textos sin que el tiempo de respuesta delate cuánto coinciden.
@@ -66,6 +69,25 @@ async function responder(env: Env, chatId: number, texto: string): Promise<void>
   }
 }
 
+// /tareas: lee Vikunja y envía la lista (en varios mensajes si es larga).
+async function responderTareas(env: Env, chatId: number): Promise<void> {
+  try {
+    const columnas = await leerColumnas(env);
+    for (const texto of textosDeTareas(columnas)) {
+      await responder(env, chatId, texto);
+    }
+  } catch (error) {
+    // Los mensajes de ErrorVikunja ya están escritos para el equipo; cualquier
+    // otro fallo se resume sin detalles técnicos.
+    const texto =
+      error instanceof ErrorVikunja
+        ? error.message
+        : "Algo ha fallado al leer las tareas. Inténtalo de nuevo en unos minutos.";
+    if (!(error instanceof ErrorVikunja)) console.error("Error inesperado en /tareas");
+    await responder(env, chatId, `⚠️ ${texto}`);
+  }
+}
+
 export default {
   async fetch(peticion: Request, env: Env): Promise<Response> {
     // Comprobación rápida en el navegador de que el Worker está vivo.
@@ -79,7 +101,13 @@ export default {
     }
 
     // Si falta algún secreto, no se hace nada (mejor cerrado que abierto).
-    if (!env.TELEGRAM_WEBHOOK_SECRET || !env.TELEGRAM_CHAT_ID || !env.TELEGRAM_BOT_TOKEN) {
+    if (
+      !env.TELEGRAM_WEBHOOK_SECRET ||
+      !env.TELEGRAM_CHAT_ID ||
+      !env.TELEGRAM_BOT_TOKEN ||
+      !env.VIKUNJA_TOKEN ||
+      !env.VIKUNJA_URL
+    ) {
       console.error("Faltan secretos de Wrangler");
       return new Response("Error de configuración", { status: 500 });
     }
@@ -108,6 +136,8 @@ export default {
     const comando = leerComando(actualizacion.message?.text);
     if (comando === "ayuda") {
       await responder(env, chatId, TEXTO_AYUDA);
+    } else if (comando === "tareas") {
+      await responderTareas(env, chatId);
     }
 
     return new Response("ok");
