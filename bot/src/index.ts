@@ -1,11 +1,11 @@
 // Pizarrín, el bot de Telegram del equipo.
 // Comprueba el secreto del webhook, ignora todo lo que no venga de nuestro
-// grupo y responde a /ayuda y /tareas.
+// grupo y responde a /ayuda, /tareas y /nueva.
 
-import { ErrorVikunja, leerColumnas, type EntornoVikunja } from "./vikunja";
+import { crearTarea, ErrorVikunja, leerColumnas, type EntornoVikunja } from "./vikunja";
 import { textosDeTareas } from "./tareas";
 
-// Secretos de Wrangler (nunca en archivos del repo) y variables de wrangler.toml.
+// Secretos de Wrangler (nunca en archivos del repo).
 interface Env extends EntornoVikunja {
   TELEGRAM_BOT_TOKEN: string;
   TELEGRAM_WEBHOOK_SECRET: string;
@@ -29,9 +29,20 @@ const TEXTO_AYUDA = [
   "Comandos disponibles:",
   "/ayuda — muestra esta ayuda",
   "/tareas — lista las tareas abiertas por columna (Por hacer, En curso, Bloqueado), con su número del tablero",
+  "/nueva Título — crea una tarea en «Por hacer» y te dice su número",
   "",
-  "Pronto: /nueva, /encurso, /bloqueado y /hecho.",
+  "Pronto: /encurso, /bloqueado y /hecho.",
 ].join("\n");
+
+const TEXTO_USO_NUEVA = [
+  "Para crear una tarea escribe el título justo después del comando:",
+  "/nueva Título de la tarea",
+  "",
+  "Ejemplo: /nueva Preparar la retro del jueves",
+].join("\n");
+
+// Vikunja admite títulos de hasta 250 caracteres.
+const MAX_TITULO = 250;
 
 // Compara dos textos sin que el tiempo de respuesta delate cuánto coinciden.
 function sonIguales(a: string, b: string): boolean {
@@ -52,6 +63,11 @@ function leerComando(texto: string | undefined): string | null {
   const [comando, destino] = primera.split("@");
   if (destino && destino.toLowerCase() !== NOMBRE_BOT) return null; // es para otro bot
   return comando.toLowerCase();
+}
+
+// Lo que se escribe después del comando, en una sola línea y sin espacios de más.
+function leerArgumentos(texto: string | undefined): string {
+  return (texto ?? "").replace(/^\S+\s*/, "").replace(/\s+/g, " ").trim();
 }
 
 async function responder(env: Env, chatId: number, texto: string): Promise<void> {
@@ -84,6 +100,33 @@ async function responderTareas(env: Env, chatId: number): Promise<void> {
         ? error.message
         : "Algo ha fallado al leer las tareas. Inténtalo de nuevo en unos minutos.";
     if (!(error instanceof ErrorVikunja)) console.error("Error inesperado en /tareas");
+    await responder(env, chatId, `⚠️ ${texto}`);
+  }
+}
+
+// /nueva Título: crea la tarea en «Por hacer» y contesta con su número.
+async function responderNueva(env: Env, chatId: number, titulo: string): Promise<void> {
+  if (!titulo) {
+    await responder(env, chatId, TEXTO_USO_NUEVA);
+    return;
+  }
+  if (titulo.length > MAX_TITULO) {
+    await responder(
+      env,
+      chatId,
+      `⚠️ El título es demasiado largo (${titulo.length} caracteres). Máximo ${MAX_TITULO}.`,
+    );
+    return;
+  }
+  try {
+    const numero = await crearTarea(env, titulo);
+    await responder(env, chatId, `✅ Tarea creada en «Por hacer»: #${numero} ${titulo}`);
+  } catch (error) {
+    const texto =
+      error instanceof ErrorVikunja
+        ? error.message
+        : "Algo ha fallado al crear la tarea. Comprobad con /tareas si se ha creado antes de repetirla.";
+    if (!(error instanceof ErrorVikunja)) console.error("Error inesperado en /nueva");
     await responder(env, chatId, `⚠️ ${texto}`);
   }
 }
@@ -138,6 +181,8 @@ export default {
       await responder(env, chatId, TEXTO_AYUDA);
     } else if (comando === "tareas") {
       await responderTareas(env, chatId);
+    } else if (comando === "nueva") {
+      await responderNueva(env, chatId, leerArgumentos(actualizacion.message?.text));
     }
 
     return new Response("ok");

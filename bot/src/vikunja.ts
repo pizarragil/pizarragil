@@ -1,4 +1,4 @@
-// Acceso a la API de Vikunja (v2.9.1). Solo lectura por ahora.
+// Acceso a la API de Vikunja (v2.9.1).
 
 export interface EntornoVikunja {
   VIKUNJA_URL: string; // dirección del servidor (secreto de Wrangler)
@@ -29,12 +29,24 @@ interface ColumnaApi {
   tasks: { index: number; title: string; done: boolean }[] | null;
 }
 
-async function pedir(env: EntornoVikunja, ruta: string): Promise<unknown> {
+// Para comparar nombres de columna sin fijarse en mayúsculas ni espacios.
+export const normalizar = (texto: string) => texto.trim().toLowerCase();
+
+async function pedir(
+  env: EntornoVikunja,
+  ruta: string,
+  envio?: { metodo: "PUT" | "POST"; cuerpo: object },
+): Promise<unknown> {
   const base = env.VIKUNJA_URL.replace(/\/+$/, "");
   let respuesta: Response;
   try {
     respuesta = await fetch(`${base}/api/v1${ruta}`, {
-      headers: { Authorization: `Bearer ${env.VIKUNJA_TOKEN}` },
+      method: envio?.metodo ?? "GET",
+      headers: {
+        Authorization: `Bearer ${env.VIKUNJA_TOKEN}`,
+        ...(envio ? { "content-type": "application/json" } : {}),
+      },
+      body: envio ? JSON.stringify(envio.cuerpo) : undefined,
       signal: AbortSignal.timeout(8000),
     });
   } catch {
@@ -102,4 +114,39 @@ export async function leerColumnas(env: EntornoVikunja): Promise<Columna[]> {
       .filter((t) => !t.done)
       .map((t) => ({ numero: t.index, titulo: t.title })),
   }));
+}
+
+// Crea una tarea en la columna «Por hacer» y devuelve su número del tablero.
+export async function crearTarea(env: EntornoVikunja, titulo: string): Promise<number> {
+  // Primero se busca la columna: si falla aquí, todavía no se ha creado nada.
+  const vista = await buscarVistaKanban(env);
+  const columnas = (await pedir(env, `/projects/${PROYECTO_ID}/views/${vista}/buckets`)) as {
+    id: number;
+    title: string;
+  }[];
+  const porHacer = columnas.find((c) => normalizar(c.title) === "por hacer");
+  if (!porHacer) {
+    throw new ErrorVikunja("No encuentro la columna «Por hacer» en el tablero de Vikunja.");
+  }
+
+  const tarea = (await pedir(env, `/projects/${PROYECTO_ID}/tasks`, {
+    metodo: "PUT",
+    cuerpo: { title: titulo },
+  })) as { id: number; index: number; bucket_id?: number };
+
+  // Vikunja suele dejarla en la primera columna, pero no damos nada por hecho:
+  // si no está ya en «Por hacer», la movemos.
+  if (tarea.bucket_id !== porHacer.id) {
+    try {
+      await pedir(env, `/projects/${PROYECTO_ID}/views/${vista}/buckets/${porHacer.id}/tasks`, {
+        metodo: "POST",
+        cuerpo: { task_id: tarea.id, bucket_id: porHacer.id, project_view_id: vista },
+      });
+    } catch {
+      throw new ErrorVikunja(
+        `He creado la tarea #${tarea.index}, pero no he podido colocarla en «Por hacer». Búscala en el tablero y muévela a mano.`,
+      );
+    }
+  }
+  return tarea.index;
 }

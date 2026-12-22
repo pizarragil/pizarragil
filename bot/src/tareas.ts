@@ -1,14 +1,12 @@
 // Convierte las columnas de Vikunja en mensajes de texto para Telegram.
 
-import type { Columna } from "./vikunja";
+import { normalizar, type Columna } from "./vikunja";
 
 // Columnas que enseña /tareas, en este orden. «Hecho» no se muestra.
 const COLUMNAS_ABIERTAS = ["Por hacer", "En curso", "Bloqueado"];
 
 // Telegram admite 4096 caracteres por mensaje; dejamos margen.
 const LIMITE_MENSAJE = 3500;
-
-const normalizar = (texto: string) => texto.trim().toLowerCase();
 
 export function textosDeTareas(columnas: Columna[]): string[] {
   // Cada línea lleva anotada la columna a la que pertenece, para poder repetir
