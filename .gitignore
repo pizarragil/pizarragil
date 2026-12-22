@@ -1,0 +1,12 @@
+# Dependencias y compilados
+node_modules/
+dist/
+
+# Secretos: nunca al repo
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# Archivos locales de Wrangler
+.wrangler/
