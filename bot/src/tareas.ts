@@ -18,7 +18,8 @@ export function textosDeTareas(columnas: Columna[]): string[] {
 
   for (const nombre of COLUMNAS_ABIERTAS) {
     const columna = columnas.find((c) => normalizar(c.titulo) === normalizar(nombre));
-    const tareas = columna?.tareas ?? [];
+    // De menor a mayor número del tablero (sin tocar la lista original).
+    const tareas = [...(columna?.tareas ?? [])].sort((a, b) => a.numero - b.numero);
     total += tareas.length;
 
     if (lineas.length > 0) lineas.push({ texto: "" });
