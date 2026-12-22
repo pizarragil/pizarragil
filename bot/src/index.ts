@@ -1,8 +1,15 @@
 // Pizarrín, el bot de Telegram del equipo.
 // Comprueba el secreto del webhook, ignora todo lo que no venga de nuestro
-// grupo y responde a /ayuda, /tareas y /nueva.
+// grupo y responde a /ayuda, /tareas, /nueva, /encurso, /bloqueado y /hecho.
 
-import { crearTarea, ErrorVikunja, leerColumnas, type EntornoVikunja } from "./vikunja";
+import {
+  crearTarea,
+  ErrorVikunja,
+  leerColumnas,
+  moverTarea,
+  type ColumnaDestino,
+  type EntornoVikunja,
+} from "./vikunja";
 import { textosDeTareas } from "./tareas";
 
 // Secretos de Wrangler (nunca en archivos del repo).
@@ -30,9 +37,19 @@ const TEXTO_AYUDA = [
   "/ayuda — muestra esta ayuda",
   "/tareas — lista las tareas abiertas por columna (Por hacer, En curso, Bloqueado), con su número del tablero",
   "/nueva Título — crea una tarea en «Por hacer» y te dice su número",
+  "/encurso 26 — mueve la tarea #26 a «En curso»",
+  "/bloqueado 26 — mueve la tarea #26 a «Bloqueado»",
+  "/hecho 26 — mueve la tarea #26 a «Hecho» y la marca como hecha",
   "",
-  "Pronto: /encurso, /bloqueado y /hecho.",
+  "El número es el que se ve en el tablero (vale «26» o «#26»). Si sacas una tarea de «Hecho», se desmarca.",
 ].join("\n");
+
+// Comandos para mover una tarea: nombre del comando → columna de destino.
+const COMANDOS_MOVER: Record<string, { destino: ColumnaDestino; icono: string }> = {
+  encurso: { destino: "En curso", icono: "▶️" },
+  bloqueado: { destino: "Bloqueado", icono: "⛔" },
+  hecho: { destino: "Hecho", icono: "✅" },
+};
 
 const TEXTO_USO_NUEVA = [
   "Para crear una tarea escribe el título justo después del comando:",
@@ -68,6 +85,14 @@ function leerComando(texto: string | undefined): string | null {
 // Lo que se escribe después del comando, en una sola línea y sin espacios de más.
 function leerArgumentos(texto: string | undefined): string {
   return (texto ?? "").replace(/^\S+\s*/, "").replace(/\s+/g, " ").trim();
+}
+
+// Lee un número de tarea escrito como «26» o «#26». Devuelve null si no es eso
+// (incluye cuando hay más de una palabra, para no mover una tarea por error).
+function leerNumeroTarea(argumentos: string): number | null {
+  const coincidencia = /^#?(\d{1,9})$/.exec(argumentos);
+  const numero = coincidencia ? Number(coincidencia[1]) : 0;
+  return numero > 0 ? numero : null;
 }
 
 async function responder(env: Env, chatId: number, texto: string): Promise<void> {
@@ -131,6 +156,46 @@ async function responderNueva(env: Env, chatId: number, titulo: string): Promise
   }
 }
 
+// /encurso 26, /bloqueado 26 y /hecho 26: mueven la tarea a esa columna.
+async function responderMover(
+  env: Env,
+  chatId: number,
+  comando: string,
+  argumentos: string,
+): Promise<void> {
+  const { destino, icono } = COMANDOS_MOVER[comando];
+
+  const numero = leerNumeroTarea(argumentos);
+  if (numero === null) {
+    await responder(
+      env,
+      chatId,
+      [
+        "Dime el número de la tarea, uno solo:",
+        `/${comando} 26   (también vale /${comando} #26)`,
+        "",
+        "Mira los números con /tareas.",
+      ].join("\n"),
+    );
+    return;
+  }
+
+  try {
+    const r = await moverTarea(env, numero, destino);
+    const texto = r.yaEstaba
+      ? `La tarea #${r.numero} ya estaba en «${destino}». No he cambiado nada.`
+      : `${icono} #${r.numero} ${r.titulo} → ${destino}`;
+    await responder(env, chatId, texto);
+  } catch (error) {
+    const texto =
+      error instanceof ErrorVikunja
+        ? error.message
+        : "Algo ha fallado al mover la tarea. Comprobad con /tareas dónde ha quedado antes de repetirlo.";
+    if (!(error instanceof ErrorVikunja)) console.error("Error inesperado al mover una tarea");
+    await responder(env, chatId, `⚠️ ${texto}`);
+  }
+}
+
 export default {
   async fetch(peticion: Request, env: Env): Promise<Response> {
     // Comprobación rápida en el navegador de que el Worker está vivo.
@@ -183,6 +248,8 @@ export default {
       await responderTareas(env, chatId);
     } else if (comando === "nueva") {
       await responderNueva(env, chatId, leerArgumentos(actualizacion.message?.text));
+    } else if (comando !== null && Object.hasOwn(COMANDOS_MOVER, comando)) {
+      await responderMover(env, chatId, comando, leerArgumentos(actualizacion.message?.text));
     }
 
     return new Response("ok");

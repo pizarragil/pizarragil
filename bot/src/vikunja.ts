@@ -26,7 +26,14 @@ export class ErrorVikunja extends Error {}
 interface ColumnaApi {
   id: number;
   title: string;
-  tasks: { index: number; title: string; done: boolean }[] | null;
+  tasks: { id: number; index: number; title: string; done: boolean }[] | null;
+}
+
+// Una columna del tablero con todas sus tareas (también las hechas).
+interface ColumnaCompleta {
+  id: number;
+  titulo: string;
+  tareas: { id: number; numero: number; titulo: string; hecha: boolean }[];
 }
 
 // Para comparar nombres de columna sin fijarse en mayúsculas ni espacios.
@@ -86,8 +93,10 @@ async function buscarVistaKanban(env: EntornoVikunja): Promise<number> {
   return kanban.id;
 }
 
-// Devuelve las columnas con sus tareas abiertas (sin las hechas), en el orden del tablero.
-export async function leerColumnas(env: EntornoVikunja): Promise<Columna[]> {
+// Lee el tablero entero: todas las columnas con todas sus tareas, en el orden del tablero.
+async function leerTablero(
+  env: EntornoVikunja,
+): Promise<{ vista: number; columnas: ColumnaCompleta[] }> {
   const vista = await buscarVistaKanban(env);
 
   const porId = new Map<number, ColumnaApi>();
@@ -108,11 +117,25 @@ export async function leerColumnas(env: EntornoVikunja): Promise<Columna[]> {
     if (!hayMas) break;
   }
 
-  return [...porId.values()].map((c) => ({
+  const columnas = [...porId.values()].map((c) => ({
+    id: c.id,
     titulo: c.title,
-    tareas: (c.tasks ?? [])
-      .filter((t) => !t.done)
-      .map((t) => ({ numero: t.index, titulo: t.title })),
+    tareas: (c.tasks ?? []).map((t) => ({
+      id: t.id,
+      numero: t.index,
+      titulo: t.title,
+      hecha: t.done,
+    })),
+  }));
+  return { vista, columnas };
+}
+
+// Devuelve las columnas con sus tareas abiertas (sin las hechas), en el orden del tablero.
+export async function leerColumnas(env: EntornoVikunja): Promise<Columna[]> {
+  const { columnas } = await leerTablero(env);
+  return columnas.map((c) => ({
+    titulo: c.titulo,
+    tareas: c.tareas.filter((t) => !t.hecha).map((t) => ({ numero: t.numero, titulo: t.titulo })),
   }));
 }
 
@@ -149,4 +172,77 @@ export async function crearTarea(env: EntornoVikunja, titulo: string): Promise<n
     }
   }
   return tarea.index;
+}
+
+export type ColumnaDestino = "En curso" | "Bloqueado" | "Hecho";
+
+export interface ResultadoMover {
+  numero: number;
+  titulo: string;
+  yaEstaba: boolean; // la tarea ya estaba donde se pedía y no se ha tocado nada
+}
+
+// Mueve la tarea con ese número del tablero a una columna.
+// «Hecho» deja la tarea marcada como hecha; cualquier otra columna la deja sin marcar.
+export async function moverTarea(
+  env: EntornoVikunja,
+  numero: number,
+  destino: ColumnaDestino,
+): Promise<ResultadoMover> {
+  const { vista, columnas } = await leerTablero(env);
+
+  const columnaDestino = columnas.find((c) => normalizar(c.titulo) === normalizar(destino));
+  if (!columnaDestino) {
+    throw new ErrorVikunja(`No encuentro la columna «${destino}» en el tablero de Vikunja.`);
+  }
+
+  let actual: ColumnaCompleta | undefined;
+  let tarea: ColumnaCompleta["tareas"][number] | undefined;
+  for (const c of columnas) {
+    tarea = c.tareas.find((t) => t.numero === numero);
+    if (tarea) {
+      actual = c;
+      break;
+    }
+  }
+  if (!actual || !tarea) {
+    throw new ErrorVikunja(
+      `No encuentro la tarea #${numero} en el tablero. Mira los números con /tareas.`,
+    );
+  }
+
+  const deboEstarHecha = destino === "Hecho";
+  if (actual.id === columnaDestino.id && tarea.hecha === deboEstarHecha) {
+    return { numero, titulo: tarea.titulo, yaEstaba: true };
+  }
+
+  const mover = () =>
+    pedir(env, `/projects/${PROYECTO_ID}/views/${vista}/buckets/${columnaDestino.id}/tasks`, {
+      metodo: "POST",
+      cuerpo: { task_id: tarea.id, bucket_id: columnaDestino.id, project_view_id: vista },
+    });
+
+  if (actual.id !== columnaDestino.id) await mover();
+
+  // Si el tablero tiene configurada la columna «Hecho», Vikunja ya marca o desmarca
+  // la tarea al moverla. Lo comprobamos y, si no ha pasado, lo corregimos a mano.
+  try {
+    const guardada = (await pedir(env, `/tasks/${tarea.id}`)) as { done: boolean };
+    if (guardada.done !== deboEstarHecha) {
+      // Se reenvía la tarea entera con solo «done» cambiado, para no borrar sus otros datos.
+      await pedir(env, `/tasks/${tarea.id}`, {
+        metodo: "POST",
+        cuerpo: { ...guardada, done: deboEstarHecha },
+      });
+      await mover(); // por si marcar o desmarcar la ha cambiado de columna
+    }
+  } catch {
+    throw new ErrorVikunja(
+      `He movido la tarea #${numero} a «${destino}», pero no he podido comprobar si queda ${
+        deboEstarHecha ? "marcada como hecha" : "sin marcar como hecha"
+      }. Revisadla en el tablero.`,
+    );
+  }
+
+  return { numero, titulo: tarea.titulo, yaEstaba: false };
 }
