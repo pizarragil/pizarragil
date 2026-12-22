@@ -1,10 +1,115 @@
 // Pizarrín, el bot de Telegram del equipo.
-// Paso 1: esqueleto mínimo. Solo responde «hola» para comprobar que el Worker funciona.
+// Paso 4: comprueba el secreto del webhook, ignora todo lo que no venga de
+// nuestro grupo y responde a /ayuda.
+
+// Secretos de Wrangler (nunca en archivos del repo).
+interface Env {
+  TELEGRAM_BOT_TOKEN: string;
+  TELEGRAM_WEBHOOK_SECRET: string;
+  TELEGRAM_CHAT_ID: string;
+  VIKUNJA_TOKEN: string; // se usará en los siguientes pasos
+}
+
+// Usuario del bot, para aceptar «/ayuda@pizarragil_bot» y rechazar el de otros bots.
+const NOMBRE_BOT = "pizarragil_bot";
+
+// Solo lo que necesitamos del mensaje que envía Telegram.
+interface ActualizacionTelegram {
+  message?: {
+    text?: string;
+    chat?: { id?: number };
+  };
+}
+
+const TEXTO_AYUDA = [
+  "Hola, soy Pizarrín 👋",
+  "",
+  "Comandos disponibles:",
+  "/ayuda — muestra esta ayuda",
+  "",
+  "Pronto: /tareas, /nueva, /encurso, /bloqueado y /hecho.",
+].join("\n");
+
+// Compara dos textos sin que el tiempo de respuesta delate cuánto coinciden.
+function sonIguales(a: string, b: string): boolean {
+  const ea = new TextEncoder().encode(a);
+  const eb = new TextEncoder().encode(b);
+  let diferencia = ea.length ^ eb.length;
+  const largo = Math.max(ea.length, eb.length);
+  for (let i = 0; i < largo; i++) {
+    diferencia |= (ea[i] ?? 0) ^ (eb[i] ?? 0);
+  }
+  return diferencia === 0;
+}
+
+// Devuelve el comando en minúsculas («ayuda») o null si no es para nosotros.
+function leerComando(texto: string | undefined): string | null {
+  if (!texto?.startsWith("/")) return null;
+  const primera = texto.split(/\s+/)[0].slice(1); // quita la «/»
+  const [comando, destino] = primera.split("@");
+  if (destino && destino.toLowerCase() !== NOMBRE_BOT) return null; // es para otro bot
+  return comando.toLowerCase();
+}
+
+async function responder(env: Env, chatId: number, texto: string): Promise<void> {
+  const respuesta = await fetch(
+    `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text: texto }),
+    },
+  );
+  if (!respuesta.ok) {
+    // No se imprime la URL ni el token, solo el código de error.
+    console.error(`Telegram no aceptó el mensaje (código ${respuesta.status})`);
+  }
+}
 
 export default {
-  async fetch(_peticion: Request): Promise<Response> {
-    return new Response("Hola, soy Pizarrín 👋", {
-      headers: { "content-type": "text/plain; charset=utf-8" },
-    });
+  async fetch(peticion: Request, env: Env): Promise<Response> {
+    // Comprobación rápida en el navegador de que el Worker está vivo.
+    if (peticion.method === "GET") {
+      return new Response("Hola, soy Pizarrín 👋", {
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      });
+    }
+    if (peticion.method !== "POST") {
+      return new Response("Método no permitido", { status: 405 });
+    }
+
+    // Si falta algún secreto, no se hace nada (mejor cerrado que abierto).
+    if (!env.TELEGRAM_WEBHOOK_SECRET || !env.TELEGRAM_CHAT_ID || !env.TELEGRAM_BOT_TOKEN) {
+      console.error("Faltan secretos de Wrangler");
+      return new Response("Error de configuración", { status: 500 });
+    }
+
+    // 1. El secreto del webhook: solo Telegram lo conoce.
+    const recibido = peticion.headers.get("X-Telegram-Bot-Api-Secret-Token") ?? "";
+    if (!sonIguales(recibido, env.TELEGRAM_WEBHOOK_SECRET)) {
+      return new Response("No autorizado", { status: 401 });
+    }
+
+    let actualizacion: ActualizacionTelegram;
+    try {
+      actualizacion = await peticion.json();
+    } catch {
+      return new Response("Petición no válida", { status: 400 });
+    }
+
+    // 2. Solo nuestro grupo. Lo demás se ignora en silencio (200 para que
+    //    Telegram no lo reintente).
+    const chatId = actualizacion.message?.chat?.id;
+    if (chatId === undefined || String(chatId) !== env.TELEGRAM_CHAT_ID.trim()) {
+      return new Response("ok");
+    }
+
+    // 3. Comandos.
+    const comando = leerComando(actualizacion.message?.text);
+    if (comando === "ayuda") {
+      await responder(env, chatId, TEXTO_AYUDA);
+    }
+
+    return new Response("ok");
   },
-} satisfies ExportedHandler;
+} satisfies ExportedHandler<Env>;
