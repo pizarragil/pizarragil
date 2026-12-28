@@ -4,7 +4,7 @@
 
 - [x] 1.1 Crear `app/` con React, TypeScript, Vite y Vitest, y las órdenes `dev`, `build`, `test` y `tipos`; verificar que las cuatro terminan sin errores y que se ve una página con el fondo de la guía visual
 - [x] 1.2 Revisar las licencias de todas las dependencias instaladas, también las indirectas; verificar que la lista queda en `app/README.md` y que cualquiera fuera de MIT, Apache-2.0, BSD o ISC se consulta antes de seguir
-- [ ] 1.3 Escribir en `app/README.md` cómo arrancar la app y cómo abrirla desde un móvil en la misma red; verificar que siguiendo los pasos se abre en un móvil
+- [x] 1.3 Escribir en `app/README.md` cómo arrancar la app y cómo abrirla desde un móvil en la misma red; verificar que siguiendo los pasos se abre en un móvil
 
 ## 2. Datos y guardado
 
