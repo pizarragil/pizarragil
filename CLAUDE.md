@@ -29,6 +29,7 @@ Pizarra colaborativa abierta y gratuita para equipos ágiles: un sustituto de Mi
 - Stack por defecto: **TypeScript**, **Vite** para la app y **Wrangler** para Cloudflare. Propón alternativas solo si hay una buena razón.
 - Los tableros se comparten con un enlace secreto, sin cuentas de usuario. El acceso por MCP usa una clave por tablero.
 - Mantén todo dentro de los límites del plan gratuito de Cloudflare.
+- El aspecto de la app sigue `docs/guia-visual.md`: colores, letra, post-its y disposición de la pantalla.
 
 ## Alcance de la primera versión
 
