@@ -172,17 +172,17 @@ De izquierda a derecha, la sesión en orden. De arriba abajo, cuándo se constru
   - Propuesta: mientras no hay conexión se ve «Reconectando…» y no se puede editar, para no perder cambios.
   - Propuesta: se recarga el contenido del tablero, no la página entera, para no perder el texto que se estaba escribiendo.
 
-### Cambios respecto al backlog de Vikunja
+### Cambios aplicados en Vikunja (28 de diciembre)
 
-| Tarea | Propuesta |
+| Tarea | Cambio |
 | --- | --- |
-| #13 App instalable y publicada | Publicarla ya en el Sprint 1, para poder probar en móviles; hacerla instalable en el Sprint 2 |
-| #15 Plantillas | Repartir: Start/Stop/Continue en el Sprint 2 y el resto en el Sprint 3 |
-| #17 Modo anónimo y seguir al facilitador | Separar: modo anónimo al Sprint 3, seguir al facilitador si sobra hueco |
-| #18 Exportar | Separar: Markdown en el Sprint 2; imagen, PDF y archivo en el Sprint 3 |
+| #13 App instalable (PWA) | Sigue en el Sprint 2. Publicarla en GitHub Pages pasa a ser la #36, en el Sprint 1, para poder probar en móviles |
+| #15 Plantilla Start/Stop/Continue | Sigue en el Sprint 2. El resto de plantillas pasa a la #32, en el Sprint 3 |
+| #17 Modo anónimo | Pasa al Sprint 3. Seguir al facilitador pasa a la #29, si sobra hueco |
+| #18 Exportar a Markdown | Sigue en el Sprint 2. Imagen, PDF y archivo pasan a la #31, en el Sprint 3 |
 | #19 Servidor MCP | Pasa del Sprint 2 al Sprint 3, como primera función nueva |
-| #27 Límites de Cloudflare y prueba con participantes simulados | Ya creada, en el Sprint 2 y asignada a David |
-| Nuevas, sin crear todavía | Duplicar tablero, reconexión, aviso y borrado de tableros, y procesos (si sobra hueco) |
+| Nuevas en el Sprint 2 | #27 límites de Cloudflare (David), #33 duplicar tablero, #34 aviso y borrado de tableros, #35 reconexión |
+| Nuevas si sobra hueco | #28 procesos, #30 borrado automático |
 
 ### Lo que hay que vigilar
 
