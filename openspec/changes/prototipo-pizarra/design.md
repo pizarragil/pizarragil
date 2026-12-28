@@ -36,10 +36,12 @@ React dibuja la pantalla. TypeScript y Vite ya son el stack del `CLAUDE.md`. En 
 | Dependencia | Para qué | Licencia |
 | --- | --- | --- |
 | `react`, `react-dom` | La app | MIT |
-| `vite`, `@vitejs/plugin-react` | Desarrollar y compilar | MIT |
+| `vite` 7 | Desarrollar y compilar | MIT |
 | `typescript` | Detectar errores antes de ejecutar | Apache-2.0 |
 | `vitest` | Pruebas automáticas | MIT |
 | `@types/react`, `@types/react-dom` | Tipos de React | MIT |
+
+Vite se queda en la versión 7 y sin su complemento de React. La 8 trae `lightningcss`, con licencia MPL-2.0, y el complemento para la 7 trae `caniuse-lite`, con CC-BY-4.0: ninguna está en nuestra lista. Vite ya sabe compilar React solo; únicamente se pierde el refresco sin recargar mientras se desarrolla.
 
 ### 2. Post-its como elementos normales de la página
 
@@ -98,9 +100,9 @@ Un único sistema, los *pointer events*, trata ratón, dedo y lápiz. Un movimie
 
 Se generan con `crypto.getRandomValues`. `crypto.randomUUID` solo funciona en páginas seguras y fallaría al probar en el móvil por la red de casa.
 
-### 8. Letra del sistema mientras no se apruebe Figtree
+### 8. Figtree incluida en la app
 
-Se usa `Segoe UI` o la letra del sistema. Si David acepta Figtree, se añade después sin tocar nada más.
+David la aceptó el 28 de diciembre de 2026. Los archivos de la letra van en `app/public/fuentes/`, junto al texto de su licencia (OFL 1.1), y no se piden a Google. `Segoe UI` y la letra del sistema quedan como alternativa.
 
 ## Risks / Trade-offs
 

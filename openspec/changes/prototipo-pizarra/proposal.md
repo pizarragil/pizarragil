@@ -37,6 +37,6 @@ Ninguna.
 ## Impact
 
 - **Código:** carpeta nueva `app/`. No cambia nada en `bot/`.
-- **Dependencias nuevas, por aprobar:** React y React DOM para la app; Vite, su complemento de React, TypeScript, Vitest y los tipos de React para desarrollar. Las licencias están en `design.md`.
+- **Dependencias nuevas, aprobadas:** React y React DOM para la app; Vite, TypeScript, Vitest y los tipos de React para desarrollar. Las licencias están en `design.md`.
 - **Datos:** se guardan solo en el navegador de cada persona. No sale nada del dispositivo.
-- **Depende de:** la guía visual (`docs/guia-visual.md`), que está en otro pull request.
+- **Depende de:** la guía visual (`docs/guia-visual.md`), ya aprobada.
