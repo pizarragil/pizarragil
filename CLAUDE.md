@@ -18,6 +18,17 @@ Pizarra colaborativa abierta y gratuita para equipos ágiles: un sustituto de Mi
 - **Nunca** subas secretos al repo (tokens, claves, contraseñas). Van en variables de entorno o en los secretos de Cloudflare, y los archivos `.env` en `.gitignore`.
 - Mensajes de commit cortos y en español, en presente: «Añade la votación por puntos».
 
+## Trabajo en paralelo con OpenSpec
+
+Dos personas trabajan a la vez, cada una con su Claude. Las reglas completas están en `docs/como-trabajamos.md`. Lo esencial para Claude:
+
+- **Antes de empezar,** actualiza `main` y mira qué ramas, pull requests y propuestas de OpenSpec hay abiertas. Avisa si algo toca los mismos archivos.
+- **Nunca subas cambios directamente a `main`:** usa una rama por tarea, con su número de Vikunja (`13-app-instalable`), y un pull request.
+- **Funciones nuevas:** primero la propuesta de OpenSpec, en español. No escribas código hasta que la persona confirme que está acordada con la otra. Los arreglos pequeños no necesitan propuesta.
+- **Lo compartido se acuerda antes de cambiarlo:** el formato de los tableros, los mensajes entre `app/` y `server/`, este archivo y las dependencias.
+- **Si hay un conflicto al unir ramas,** explícalo en lenguaje sencillo y pregunta. No descartes trabajo de la otra persona.
+- **Antes de unir a `main`,** archiva la propuesta en la misma rama.
+
 ## Arquitectura
 
 | Pieza | Dónde vive | Para qué |
