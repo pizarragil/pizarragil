@@ -1,6 +1,6 @@
 # Guía visual de PizarrÁgil
 
-**Estado:** aprobada por Alex el 28 de diciembre de 2026, pendiente de David.
+**Estado:** aprobada por Alex y David el 28 de diciembre de 2026.
 
 **Idea:** la claridad de Microsoft Whiteboard (azul, grises claros, barra abajo) con los post-its sombreados y los paneles flotantes de Miro. La app es neutra para que destaquen los post-its. No usamos logos, iconos ni letras de Miro o Microsoft.
 
@@ -49,7 +49,7 @@ El azul principal se reserva para lo importante: un solo botón principal por pa
 
 **Figtree**, con `Segoe UI` y la letra del sistema como alternativa. La app debe llevarla incluida, sin pedirla a Google en cada visita.
 
-Tiene licencia OFL, que no está en la lista del `CLAUDE.md`. **Pendiente de que David la acepte**; si no, se usa la letra del sistema.
+Tiene licencia OFL, que no está en la lista del `CLAUDE.md`. El equipo la ha aceptado como excepción, con el texto de la licencia dentro de la app.
 
 | Uso | Tamaño | Peso |
 | --- | --- | --- |
