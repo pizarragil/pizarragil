@@ -5,7 +5,7 @@ import { Plantillas } from "../plantillas/Plantillas";
 import { plantillaRetro } from "../plantillas/retro";
 import { crearId, type PostIt as Datos } from "../tablero/formato";
 import { deAbajoArriba, ordenEncima } from "../tablero/operaciones";
-import { leerTableroActual, operar, useTablero } from "../tablero/tienda";
+import { leerTableroActual, operar, SALA, useTablero } from "../tablero/tienda";
 import { Opciones } from "./Opciones";
 import { PostIt } from "./PostIt";
 import { useGestos } from "./useGestos";
@@ -32,7 +32,11 @@ export function Lienzo({ recuperado, alBorrar, alPasarLimite }: Props) {
   const tablero = useTablero();
   const raiz = useRef<HTMLDivElement>(null);
   const [pantalla, setPantalla] = useState(medirVentana);
-  const [vista, setVista] = useState<Vista>(() => vistaInicial(pantalla));
+  const [vista, setVista] = useState<Vista>(() => {
+    // Un tablero compartido puede tener ya contenido lejos del centro.
+    const hay = SALA ? Object.values(tablero.objetos) : [];
+    return hay.length ? verTodo(hay, pantalla.ancho < 768 ? 156 : 168, pantalla, MARGENES) : vistaInicial(pantalla);
+  });
   const [herramienta, setHerramienta] = useState<"mover" | "postit">("mover");
   const [seleccion, setSeleccion] = useState<string | null>(null);
   const [edicion, setEdicion] = useState<string | null>(null);
@@ -247,6 +251,12 @@ export function Lienzo({ recuperado, alBorrar, alPasarLimite }: Props) {
     flushSync(() => setEdicion((actual) => (actual === id ? null : actual)));
     if (conEsc) enfocar(id);
   }, []);
+
+  // Otra persona puede borrar lo que tengo seleccionado o estoy escribiendo.
+  useEffect(() => {
+    if (edicion && !tablero.objetos[edicion]) setEdicion(null);
+    if (seleccion && !tablero.objetos[seleccion]) setSeleccion(null);
+  }, [tablero, edicion, seleccion]);
 
   const capas = useMemo(() => new Map(deAbajoArriba(tablero).map((p, i) => [p.id, i + 1])), [tablero]);
   const postIts = Object.values(tablero.objetos);

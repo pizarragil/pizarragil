@@ -35,6 +35,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          # Dirección del servidor en tiempo real; no es secreta. Sin ella no aparece «Compartir».
+          VITE_SERVIDOR: ${{ vars.VITE_SERVIDOR }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: app/dist

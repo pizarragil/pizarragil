@@ -35,7 +35,7 @@ Cada tablero es una «sala» que recibe los cambios, los guarda y los reparte. S
 | --- | --- | --- |
 | App | `hola {v:1, nombre, inicial?}` | Entrar. `inicial` lleva el contenido al compartir por primera vez |
 | App | `op {n, op}` | Un cambio, con su número |
-| Servidor | `tablero {tablero, personas}` | Estado completo al entrar y al reconectar |
+| Servidor | `tablero {yo, tablero, personas}` | Estado completo al entrar y al reconectar; `yo` identifica los cambios propios |
 | Servidor | `op {de, n, op}` | Cambio aceptado, para todos, también quien lo envió |
 | Servidor | `personas {nombres}` | Alguien entra o sale |
 | Servidor | `error {motivo, n?}` | Cambio o entrada rechazados |
