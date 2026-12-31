@@ -7,6 +7,7 @@ Prototipo del Sprint 1: un tablero para una sola persona, en ordenador y en móv
 - Crear post-its con la herramienta «Post-it» o con doble clic o doble toque.
 - Escribir (hasta 300 caracteres), mover, cambiar de color, borrar y recuperar el último borrado.
 - Recorrer el tablero, acercar y alejar entre el 25 % y el 300 %, y «Ver todo».
+- Cargar la plantilla de retro Start/Stop/Continue.
 - Guardar solo, en el propio dispositivo.
 
 | Con el teclado | Qué hace |
@@ -17,12 +18,19 @@ Prototipo del Sprint 1: un tablero para una sola persona, en ordenador y en móv
 | Flechas | Mueven el post-it seleccionado |
 | Supr o Retroceso | Borra el post-it seleccionado |
 
+## Plantilla de retro
+
+Pulsa «Plantillas», en la barra de abajo, y elige «Start/Stop/Continue». Aparecen tres títulos en columnas (Empezar, Parar y Continuar) para escribir las ideas debajo.
+
+- Si el tablero ya tiene post-its, las columnas se ponen a la derecha de todos, sin tocarlos.
+- Los títulos son post-its normales. Si la cargas sin querer, se borran uno a uno.
+
 ## Límites de esta versión
 
 - **El tablero está solo en ese navegador y ese dispositivo.** No se envía a ningún sitio, así que tampoco se ve en otro dispositivo. Si se borran los datos del navegador, se pierde.
 - **Safari puede borrar los datos** de una web que no se usa durante unos 7 días.
 - Con el tablero abierto en dos pestañas, se queda lo de la última que guarda.
-- Compartir, el tiempo real y las plantillas llegan en el Sprint 2.
+- Compartir y el tiempo real llegan en el Sprint 2.
 
 ## Cómo arrancarla
 
