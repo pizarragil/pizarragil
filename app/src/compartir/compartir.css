@@ -16,8 +16,10 @@
   font-size: 14px;
   line-height: 1.4;
 }
+/* Si no cabe en la pantalla, se desplaza en vez de aplastar los botones. */
+.compartir-caja > * { flex: none; }
 .compartir-caja p { margin: 0; color: var(--texto-2); }
-.compartir-caja .qr { flex: none; align-self: center; width: min(200px, 100%); aspect-ratio: 1; }
+.compartir-caja .qr { align-self: center; width: min(200px, 100%); aspect-ratio: 1; }
 .compartir-caja p:empty { display: none; }
 .compartir-caja ul { margin: 0; padding-left: 20px; overflow-wrap: anywhere; }
 .compartir-caja label { display: grid; gap: 4px; font-weight: 600; }
