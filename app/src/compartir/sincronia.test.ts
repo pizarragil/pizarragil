@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { tableroNuevo, type PostIt, type Tablero } from "../tablero/formato";
 import { crearConexion, type Socket, type Vista } from "./conexion";
 import { leerSala } from "./enlace";
+import { dibujarQr } from "./codigo";
 import type { MensajeServidor } from "./protocolo";
 
 const nota: PostIt = { id: "a", tipo: "postit", x: 0, y: 0, orden: 1, color: "amarillo", texto: "" };
@@ -121,5 +122,14 @@ describe("enlace", () => {
     expect(leerSala(`#t=${"0".repeat(32)}`)).toBe("0".repeat(32));
     expect(leerSala("#t=abc")).toBeNull();
     expect(leerSala("")).toBeNull();
+  });
+});
+
+describe("código QR", () => {
+  it("dibuja un cuadrado con margen y las tres esquinas de guía", () => {
+    const { lado, trazado } = dibujarQr(`https://pizarragil.github.io/pizarragil/#t=${"a".repeat(32)}`);
+    expect((lado - 8 - 17) % 4).toBe(0);
+    for (const esquina of ["M4 4h", `M${lado - 5} 4h`, `M4 ${lado - 5}h`]) expect(trazado).toContain(esquina);
+    expect(trazado).not.toContain("M0 0h");
   });
 });

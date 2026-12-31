@@ -37,5 +37,5 @@ Hoy cada tablero vive en un solo dispositivo, así que no sirve para una retro e
 - **Carpeta nueva `server/`:** Cloudflare Workers y un Durable Object por tablero.
 - **App:** `tablero/tienda.ts`, `App.tsx`, `lienzo/Lienzo.tsx` y una carpeta nueva `compartir/`.
 - **Acuerdo nuevo entre `app/` y `server/`:** los mensajes (ver `design.md`). El formato del tablero no cambia.
-- **Dependencias nuevas:** `wrangler`, solo para desarrollar y desplegar `server/`.
+- **Dependencias nuevas:** `wrangler`, solo para desarrollar y desplegar `server/`, y `qrcode-generator` (MIT) en la app, para el código QR.
 - **Cloudflare:** hace falta la cuenta donde se desplegará.

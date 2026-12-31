@@ -14,6 +14,11 @@ La persona MUST poder convertir su tablero en compartido y obtener un enlace sec
 - **THEN** obtiene un enlace que puede copiar, y el tablero compartido tiene los mismos post-its
 - **AND** su tablero local se conserva como estaba
 
+#### Scenario: Entrar con el móvil
+- **WHEN** la persona abre «Compartir» en un tablero compartido
+- **THEN** ve un código QR que, leído con la cámara de otro dispositivo, abre ese tablero
+- **AND** el código se genera en el propio dispositivo, sin enviar el enlace a ningún servicio
+
 #### Scenario: Aviso antes de compartir
 - **WHEN** la persona pulsa «Compartir»
 - **THEN** lee que cualquiera con el enlace puede ver y cambiar el tablero y que no debe escribir datos sensibles

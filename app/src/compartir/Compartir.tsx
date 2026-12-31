@@ -3,6 +3,7 @@ import { crearId } from "../tablero/formato";
 import { compartir, SALA, useSala } from "../tablero/tienda";
 import { CLAVE_NOMBRE, enlaceDe, recordado, recordar, SERVIDOR } from "./enlace";
 import { MAX_NOMBRE } from "./protocolo";
+import { Qr } from "./Qr";
 import "./compartir.css";
 
 /** Botón de arriba a la derecha: compartir el tablero, ver el enlace y quién está. */
@@ -84,6 +85,8 @@ export function Compartir() {
       )}
       {abierto && SALA && (
         <div className="panel compartir-caja" role="group" aria-label="Tablero compartido">
+          <p>Para entrar desde el móvil, apunta con la cámara:</p>
+          <Qr texto={enlaceDe(SALA)} />
           <label>
             Enlace del tablero
             <input readOnly value={enlaceDe(SALA)} onFocus={(e) => e.target.select()} />
