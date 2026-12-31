@@ -148,7 +148,8 @@ textarea.postit-texto { outline: none; cursor: text; touch-action: none; user-se
   font-size: 13px;
   font-weight: 500;
 }
-.herramienta[aria-pressed="true"] { background: var(--azul-suave); color: var(--azul-oscuro); font-weight: 600; }
+.herramienta[aria-pressed="true"], .herramienta[aria-expanded="true"] { background: var(--azul-suave); color: var(--azul-oscuro); font-weight: 600; }
+.plantillas { position: absolute; right: 0; bottom: calc(100% + 8px); padding: 4px; white-space: nowrap; }
 .zoom { right: var(--der); bottom: var(--abajo); padding: 4px; }
 .porcentaje { min-width: 52px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
 .boton {
@@ -167,7 +168,7 @@ textarea.postit-texto { outline: none; cursor: text; touch-action: none; user-se
 }
 .boton-borrar { color: var(--borrar); }
 @media (hover: hover) {
-  .boton:hover, .herramienta:not([aria-pressed="true"]):hover { background: #f1f3f6; }
+  .boton:hover, .herramienta:not([aria-pressed="true"], [aria-expanded="true"]):hover { background: #f1f3f6; }
 }
 /* Los colores van después en el código, para el tabulador, pero se ven encima del botón. */
 .opciones { flex-direction: column-reverse; padding: 4px; }
@@ -225,6 +226,11 @@ textarea.postit-texto { outline: none; cursor: text; touch-action: none; user-se
 }
 @media (max-width: 767px) {
   .solo-ordenador { display: none; }
+  /* Más estrechos para que la barra no choque con «Ver todo». */
+  .herramienta { width: 64px; }
+}
+@media (max-width: 359px) {
+  .herramienta { width: 56px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .postit.moviendo { transform: none; }

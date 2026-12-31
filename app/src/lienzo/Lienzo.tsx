@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Icono } from "../Iconos";
+import { Plantillas } from "../plantillas/Plantillas";
+import { plantillaRetro } from "../plantillas/retro";
 import { crearId, type PostIt as Datos } from "../tablero/formato";
 import { deAbajoArriba, ordenEncima } from "../tablero/operaciones";
 import { leerTableroActual, operar, useTablero } from "../tablero/tienda";
@@ -105,6 +107,19 @@ export function Lienzo({ recuperado, alBorrar, alPasarLimite }: Props) {
     setSeleccion(null);
     setEdicion(null);
     alBorrar(postIt, conTeclado);
+  }
+
+  /** Antes de elegir plantilla se deja lo que se estuviera haciendo. */
+  function soltarTodo() {
+    setHerramienta("mover");
+    setSeleccion(null);
+    setEdicion(null);
+  }
+
+  function cargarRetro() {
+    const nuevos = plantillaRetro(leerTableroActual());
+    nuevos.forEach((objeto) => operar({ tipo: "crear", objeto }));
+    cambiarVista(verTodo(nuevos, lado, pantalla, MARGENES));
   }
 
   useGestos(raiz, {
@@ -306,6 +321,7 @@ export function Lienzo({ recuperado, alBorrar, alPasarLimite }: Props) {
           <Icono nombre="postit" />
           Post-it
         </button>
+        <Plantillas alAbrir={soltarTodo} cargarRetro={cargarRetro} />
       </div>
 
       <div className="panel zoom" role="group" aria-label="Zoom">
