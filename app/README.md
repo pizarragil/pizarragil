@@ -51,12 +51,23 @@ Si no carga, seguramente el cortafuegos de Windows ha bloqueado Node.js: hay que
 | `npm run tipos` | Busca errores en el código sin ejecutarlo |
 | `npm run build` | Prepara en `dist/` la versión para publicar |
 
+## Exportar a Markdown
+
+Pulsa «Exportar», arriba a la derecha. «Copiar» deja el texto listo para pegar en un chat o un acta; «Descargar» guarda un archivo `.md`.
+
+- Si hay post-its colocados unos debajo de otros, cada columna sale aparte: el de arriba es el título y los demás, su lista.
+- Si están todos sueltos, salen en una sola lista.
+- Los post-its sin texto no salen.
+- **Límite:** dos post-its uno al lado del otro bajo el mismo título pueden acabar en la columna vecina. Colócalos en vertical.
+- «Copiar» solo funciona en la app publicada o en el propio ordenador, no al probarla desde el móvil por la wifi.
+
 ## Cómo está organizada
 
 | Carpeta | Qué hay |
 | --- | --- |
 | `src/tablero/` | Formato del tablero y las operaciones crear, cambiar y borrar |
 | `src/guardado/` | Leer y guardar en el dispositivo |
+| `src/exportar/` | Convertir el tablero en texto, copiarlo y descargarlo |
 | `src/lienzo/` | Lo que se ve: tablero, post-its, gestos y zoom |
 
 ## Licencias

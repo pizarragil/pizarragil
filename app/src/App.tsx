@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { AvisoBorrado, Avisos } from "./Avisos";
+import { Exportar } from "./exportar/Exportar";
 import { Lienzo } from "./lienzo/Lienzo";
 import type { PostIt } from "./tablero/formato";
 import { operar } from "./tablero/tienda";
@@ -17,6 +18,7 @@ export function App() {
   return (
     <>
       <Lienzo recuperado={recuperado} alBorrar={alBorrar} alPasarLimite={alPasarLimite} />
+      <Exportar />
       <Avisos limite={limite} cerrarLimite={cerrarLimite}>
         {borrado && (
           <AvisoBorrado
