@@ -35,7 +35,7 @@
 ## 6. Comprobación final
 
 - [x] 6.1 Recorrer todos los escenarios de las specs en Chrome, Edge o Firefox de ordenador; verificar que queda una lista con el resultado de cada uno en el pull request
-- [ ] 6.2 El equipo prueba en un iPhone y un Android de verdad: crear, escribir, mover, pellizcar, girar el móvil, cerrar y volver a abrir; verificar que el resultado queda anotado en el pull request
+- [x] 6.2 El equipo prueba en un iPhone y un Android de verdad: crear, escribir, mover, pellizcar, girar el móvil, cerrar y volver a abrir; verificar que el resultado queda anotado en el pull request
 - [ ] 6.3 Medir el arrastre y el pellizco con 100 post-its; verificar que en un móvil real se mueven sin saltos y anotar la medida
 
 ## Workflow follow-up
