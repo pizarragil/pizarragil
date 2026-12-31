@@ -16,6 +16,8 @@
 
 - [x] 3.1 Ejecutar `test`, `tipos` y `build` sin errores, y confirmar que `package.json` no cambia
 - [ ] 3.2 El equipo prueba en ordenador y en un móvil: cargar, escribir debajo, cerrar y volver a abrir; verificar que el resultado queda anotado en el pull request
+  - Probado por David el 31 de diciembre de 2026 en ordenador y en un móvil Android: funciona. **Falta iPhone.**
+  - Queda sin marcar hasta que el resultado esté anotado en el pull request.
 
 ## Workflow follow-up
 
