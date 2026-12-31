@@ -8,7 +8,7 @@
 ## 2. El botón
 
 - [x] 2.1 Añadir «Exportar» arriba a la derecha con sus dos opciones y estilos propios; verificar en el navegador con ratón y solo con teclado, y con el tablero vacío
-- [ ] 2.2 Copiar y descargar, con sus avisos; verificar pegando en otra aplicación, abriendo el archivo y con el portapapeles bloqueado
+- [x] 2.2 Copiar y descargar, con sus avisos; verificar pegando en otra aplicación, abriendo el archivo y con el portapapeles bloqueado
 - [x] 2.3 Verificar a 320, 360, 768 y 1440 px que nada se tapa, tampoco los avisos, y que los botones miden al menos 44 px
 - [x] 2.4 Añadir una sección propia en `app/README.md`; verificar que explica cómo se forman las columnas y su límite
 
