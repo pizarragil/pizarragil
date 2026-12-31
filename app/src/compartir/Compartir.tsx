@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { crearId } from "../tablero/formato";
 import { compartir, SALA, useSala } from "../tablero/tienda";
-import { CLAVE_NOMBRE, enlaceDe, recordado, recordar, SERVIDOR } from "./enlace";
+import { CLAVE_NOMBRE, correoDe, enlaceDe, recordado, recordar, SERVIDOR } from "./enlace";
 import { MAX_NOMBRE } from "./protocolo";
 import { Qr } from "./Qr";
 import "./compartir.css";
@@ -94,6 +94,9 @@ export function Compartir() {
           <button type="button" className="boton principal" onClick={copiar}>
             Copiar enlace
           </button>
+          <a className="boton" href={correoDe(enlaceDe(SALA))}>
+            Enviar por email
+          </a>
           <p role="status">{mensaje}</p>
           <strong>Están ahora</strong>
           <ul>

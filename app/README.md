@@ -40,6 +40,7 @@ Pulsa «Compartir», arriba a la derecha, escribe tu nombre y «Crear enlace». 
 - Si dos personas cambian lo mismo a la vez, queda lo último.
 - «Volver a mi tablero» está dentro del mismo botón.
 - Para entrar desde un móvil, abre ese botón y apunta con la cámara al código QR.
+- «Enviar por email» abre tu programa de correo con la invitación y el enlace; tú eliges a quién.
 
 ## Cómo arrancarla
 

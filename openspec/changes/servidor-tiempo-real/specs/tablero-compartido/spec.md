@@ -19,6 +19,11 @@ La persona MUST poder convertir su tablero en compartido y obtener un enlace sec
 - **THEN** ve un código QR que, leído con la cámara de otro dispositivo, abre ese tablero
 - **AND** el código se genera en el propio dispositivo, sin enviar el enlace a ningún servicio
 
+#### Scenario: Enviar la invitación por correo
+- **WHEN** la persona pulsa «Enviar por email» en un tablero compartido
+- **THEN** se abre su programa de correo con un asunto, un texto de invitación y el enlace del tablero, sin destinatario
+- **AND** la app no envía nada por su cuenta
+
 #### Scenario: Aviso antes de compartir
 - **WHEN** la persona pulsa «Compartir»
 - **THEN** lee que cualquiera con el enlace puede ver y cambiar el tablero y que no debe escribir datos sensibles

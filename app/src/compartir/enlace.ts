@@ -35,3 +35,16 @@ export function recordar(donde: "local" | "sesion", clave: string, valor: string
     // Sin guardado: habrá que escribir el nombre otra vez.
   }
 }
+
+/** Abre el programa de correo del dispositivo con la invitación escrita y sin destinatario. */
+export function correoDe(enlace: string): string {
+  const asunto = "Te invito a una pizarra en PizarrÁgil";
+  const cuerpo = [
+    "Hola:",
+    "Te invito a una pizarra compartida de PizarrÁgil. Entra con este enlace:",
+    enlace,
+    "Solo tienes que poner tu nombre; no hace falta cuenta.",
+    "Cualquiera que tenga el enlace puede ver y cambiar la pizarra.",
+  ].join("\r\n\r\n");
+  return `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+}

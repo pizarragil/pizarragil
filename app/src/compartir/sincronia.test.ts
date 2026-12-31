@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { tableroNuevo, type PostIt, type Tablero } from "../tablero/formato";
 import { crearConexion, type Socket, type Vista } from "./conexion";
-import { leerSala } from "./enlace";
+import { correoDe, leerSala } from "./enlace";
 import { dibujarQr } from "./codigo";
 import type { MensajeServidor } from "./protocolo";
 
@@ -131,5 +131,15 @@ describe("código QR", () => {
     expect((lado - 8 - 17) % 4).toBe(0);
     for (const esquina of ["M4 4h", `M${lado - 5} 4h`, `M4 ${lado - 5}h`]) expect(trazado).toContain(esquina);
     expect(trazado).not.toContain("M0 0h");
+  });
+});
+
+describe("invitación por correo", () => {
+  it("lleva el enlace entero en el texto y no pone destinatario", () => {
+    const enlace = `https://pizarragil.github.io/pizarragil/#t=${"a".repeat(32)}`;
+    const correo = correoDe(enlace);
+    expect(correo.startsWith("mailto:?subject=")).toBe(true);
+    expect(correo).not.toContain("#");
+    expect(decodeURIComponent(correo.split("&body=")[1]!)).toContain(enlace);
   });
 });
