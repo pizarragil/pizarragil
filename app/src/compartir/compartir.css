@@ -1,0 +1,52 @@
+/* Estilos de compartir. Los colores y los paneles vienen de estilos.css; el «.compartir» de delante hace que estos manden. */
+.compartir { position: fixed; z-index: 11; top: var(--arriba); right: var(--der); }
+.compartir .compartir-boton { position: static; height: 48px; padding: 2px; }
+.compartir .compartir-boton .boton[aria-expanded="true"] { background: var(--azul-suave); color: var(--azul-oscuro); }
+.compartir .compartir-caja {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: min(280px, calc(100vw - 24px));
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+/* Si no cabe en la pantalla, se desplaza en vez de aplastar los botones. */
+.compartir-caja > * { flex: none; }
+.compartir-caja p { margin: 0; color: var(--texto-2); }
+.compartir-caja .qr { align-self: center; width: min(200px, 100%); aspect-ratio: 1; }
+.compartir-caja p:empty { display: none; }
+.compartir-caja ul { margin: 0; padding-left: 20px; overflow-wrap: anywhere; }
+.compartir-caja label { display: grid; gap: 4px; font-weight: 600; }
+.compartir-caja input, .puerta input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #c5ccd6;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+.compartir .boton.principal, .puerta .boton.principal { justify-content: center; background: var(--azul); color: #fff; }
+.compartir .boton:disabled, .puerta .boton:disabled { opacity: 0.5; cursor: default; }
+.compartir a.boton, .puerta a.boton { justify-content: center; text-decoration: none; color: var(--azul-oscuro); }
+
+.puerta { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(245, 247, 250, 0.7); }
+.puerta-caja {
+  display: grid;
+  gap: 12px;
+  width: min(340px, 100%);
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+.puerta form { display: grid; gap: 12px; }
+.puerta h2, .puerta p { margin: 0; }
