@@ -235,3 +235,10 @@ textarea.postit-texto { outline: none; cursor: text; touch-action: none; user-se
 @media (prefers-reduced-motion: reduce) {
   .postit.moviendo { transform: none; }
 }
+
+/* Arriba a la derecha van «Exportar» y «Compartir»; sus desplegables se alinean con la esquina. */
+.arriba-derecha { position: fixed; z-index: 11; top: var(--arriba); right: var(--der); display: flex; gap: 8px; }
+/* En pantallas estrechas quedan solo los iconos; el nombre lo siguen leyendo los lectores de pantalla. */
+@media (max-width: 479px) {
+  .arriba-derecha .etiqueta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

@@ -1,7 +1,4 @@
 /* Estilos propios de «Exportar». Los colores y los paneles vienen de estilos.css; el «.exportar» de delante hace que estos manden. */
-.exportar { position: fixed; top: var(--arriba); right: var(--der); }
-/* Abierto, queda por encima de los avisos: en el móvil comparten sitio. */
-.exportar[data-abierto="true"] { z-index: 11; }
 .exportar .exportar-boton { position: static; height: 48px; padding: 2px; }
 .exportar .exportar-boton .boton[aria-expanded="true"] { background: var(--azul-suave); color: var(--azul-oscuro); }
 .exportar .exportar-opciones {

@@ -58,7 +58,7 @@ export function Exportar() {
   }
 
   return (
-    <div ref={raiz} className="exportar" data-abierto={abierto}>
+    <div ref={raiz} className="exportar">
       <div className="panel exportar-boton">
         <button
           ref={boton}
@@ -73,7 +73,7 @@ export function Exportar() {
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" />
           </svg>
-          Exportar
+          <span className="etiqueta">Exportar</span>
         </button>
       </div>
       {abierto && (

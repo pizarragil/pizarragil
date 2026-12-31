@@ -1,0 +1,9 @@
+{
+  "name": "pizarragil-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Páginas desde las que se admiten conexiones. En local se admiten además las de la red de casa.
+  "vars": { "ORIGENES": "https://pizarragil.github.io" },
+  "durable_objects": { "bindings": [{ "name": "SALA", "class_name": "Sala" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }]
+}

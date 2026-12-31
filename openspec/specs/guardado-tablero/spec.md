@@ -18,10 +18,10 @@ La app SHALL guardar el tablero en el dispositivo como máximo un segundo despu�
 - **THEN** ese cambio está guardado al volver
 
 ### Requirement: Los datos no salen del dispositivo
-En esta versión, la app MUST NOT enviar el contenido del tablero a ningún servidor.
+La app MUST NOT enviar el contenido de un tablero a ningún servidor mientras la persona no lo comparta o entre en uno compartido.
 
 #### Scenario: Uso normal
-- **WHEN** la persona crea, cambia o borra post-its
+- **WHEN** la persona crea, cambia o borra post-its en su tablero local
 - **THEN** la app no hace ninguna petición de red con ese contenido
 
 ### Requirement: Aviso si no se puede guardar

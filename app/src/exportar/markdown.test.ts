@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { tableroNuevo, type Tablero } from "../tablero/formato";
+import { plantillaRetro } from "../plantillas/retro";
 import { aMarkdown, hayQueExportar, nombreArchivo } from "./markdown";
 
 const FECHA = new Date(2026, 11, 30, 23, 30);
@@ -94,5 +95,16 @@ describe("archivo y tablero sin texto", () => {
     expect(hayQueExportar(tableroNuevo())).toBe(false);
     expect(hayQueExportar(con([" \n", 0, 0]))).toBe(false);
     expect(hayQueExportar(con(["x", 0, 0]))).toBe(true);
+  });
+});
+
+describe("con la plantilla de retro", () => {
+  it("cada post-it escrito debajo de un título sale en su columna", () => {
+    const t = tableroNuevo();
+    for (const p of plantillaRetro(t)) t.objetos[p.id] = p;
+    Object.values(t.objetos).forEach((p, i) => {
+      t.objetos[`n${i}`] = { ...p, id: `n${i}`, y: p.y + 200, orden: 10 + i, texto: `Nota ${i + 1}` };
+    });
+    expect(cuerpo(t)).toBe("## Empezar\n\n- Nota 1\n\n## Parar\n\n- Nota 2\n\n## Continuar\n\n- Nota 3\n");
   });
 });

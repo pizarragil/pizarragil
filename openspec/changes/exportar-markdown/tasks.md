@@ -15,7 +15,7 @@
 ## 3. Comprobación final
 
 - [x] 3.1 Ejecutar `test`, `tipos` y `build` sin errores, y confirmar que no cambian `package.json`, `src/tablero/`, `Lienzo.tsx` ni `estilos.css`
-- [ ] 3.2 Si la plantilla (#40) ya está en `main`, poner la rama al día y verificar que una retro hecha con ella sale en sus tres columnas
+- [x] 3.2 Si la plantilla (#40) ya está en `main`, poner la rama al día y verificar que una retro hecha con ella sale en sus tres columnas
 - [ ] 3.3 El equipo prueba en ordenador, iPhone y Android: copiar, pegar y descargar; verificar que el resultado queda anotado en el pull request
 
 ## Workflow follow-up

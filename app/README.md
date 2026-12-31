@@ -9,6 +9,7 @@ Prototipo del Sprint 1: un tablero para una sola persona, en ordenador y en móv
 - Recorrer el tablero, acercar y alejar entre el 25 % y el 300 %, y «Ver todo».
 - Cargar la plantilla de retro Start/Stop/Continue.
 - Guardar solo, en el propio dispositivo.
+- Compartir el tablero con un enlace y trabajar a la vez, si hay un servidor configurado (`server/`).
 
 | Con el teclado | Qué hace |
 | --- | --- |
@@ -27,10 +28,19 @@ Pulsa «Plantillas», en la barra de abajo, y elige «Start/Stop/Continue». Apa
 
 ## Límites de esta versión
 
-- **El tablero está solo en ese navegador y ese dispositivo.** No se envía a ningún sitio, así que tampoco se ve en otro dispositivo. Si se borran los datos del navegador, se pierde.
+- **Tu tablero está solo en ese navegador y ese dispositivo** mientras no lo compartas. Si se borran los datos del navegador, se pierde.
 - **Safari puede borrar los datos** de una web que no se usa durante unos 7 días.
 - Con el tablero abierto en dos pestañas, se queda lo de la última que guarda.
-- Compartir y el tiempo real llegan en el Sprint 2.
+## Compartir
+
+Pulsa «Compartir», arriba a la derecha, escribe tu nombre y «Crear enlace». El tablero compartido es una copia: el tuyo se queda como estaba.
+
+- **Cualquiera con el enlace puede ver y cambiar el tablero.** No escribas datos personales ni sensibles.
+- Si se corta la conexión aparece «Reconectando…» y no se puede editar hasta que vuelve.
+- Si dos personas cambian lo mismo a la vez, queda lo último.
+- «Volver a mi tablero» está dentro del mismo botón.
+- Para entrar desde un móvil, abre ese botón y apunta con la cámara al código QR.
+- «Enviar por email» abre tu programa de correo con la invitación y el enlace; tú eliges a quién.
 
 ## Cómo arrancarla
 
@@ -76,6 +86,7 @@ Pulsa «Exportar», arriba a la derecha. «Copiar» deja el texto listo para peg
 | `src/tablero/` | Formato del tablero y las operaciones crear, cambiar y borrar |
 | `src/guardado/` | Leer y guardar en el dispositivo |
 | `src/exportar/` | Convertir el tablero en texto, copiarlo y descargarlo |
+| `src/compartir/` | Enlace, conexión con el servidor y sincronización |
 | `src/lienzo/` | Lo que se ve: tablero, post-its, gestos y zoom |
 
 ## Licencias
@@ -88,6 +99,8 @@ El código es MIT. Revisadas el 28 de diciembre de 2026 todas las dependencias, 
 | Apache-2.0 | `@typescript/typescript-aix-ppc64`, `@typescript/typescript-android-arm64`, `@typescript/typescript-darwin-arm64`, `@typescript/typescript-darwin-x64`, `@typescript/typescript-freebsd-arm64`, `@typescript/typescript-freebsd-x64`, `@typescript/typescript-linux-arm`, `@typescript/typescript-linux-arm64`, `@typescript/typescript-linux-loong64`, `@typescript/typescript-linux-mips64el`, `@typescript/typescript-linux-ppc64`, `@typescript/typescript-linux-riscv64`, `@typescript/typescript-linux-s390x`, `@typescript/typescript-linux-x64`, `@typescript/typescript-netbsd-arm64`, `@typescript/typescript-netbsd-x64`, `@typescript/typescript-openbsd-arm64`, `@typescript/typescript-openbsd-x64`, `@typescript/typescript-sunos-x64`, `@typescript/typescript-win32-arm64`, `@typescript/typescript-win32-x64`, `expect-type`, `typescript` |
 | ISC | `picocolors` |
 | BSD-3-Clause | `source-map-js` |
+
+`qrcode-generator` 2.0.4 (MIT, sin más dependencias, añadida el 31 de diciembre de 2026) dibuja el código QR; su aviso está en `public/licencias/` y se publica con la app.
 
 La letra Figtree tiene licencia OFL 1.1, aceptada por el equipo; su texto está en `public/fuentes/LICENCIA-Figtree.txt` y se publica con la app.
 
