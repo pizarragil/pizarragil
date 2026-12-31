@@ -68,7 +68,7 @@ export function Compartir() {
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M16 19v-1.5A3.5 3.5 0 0 0 12.5 14h-5A3.5 3.5 0 0 0 4 17.5V19M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19 8v6M22 11h-6" />
           </svg>
-          {SALA ? `${personas.length} aquí` : "Compartir"}
+          {SALA ? `${personas.length} aquí` : <span className="etiqueta">Compartir</span>}
         </button>
       </div>
       {abierto && !SALA && (

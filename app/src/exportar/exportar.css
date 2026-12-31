@@ -1,0 +1,22 @@
+/* Estilos propios de «Exportar». Los colores y los paneles vienen de estilos.css; el «.exportar» de delante hace que estos manden. */
+.exportar .exportar-boton { position: static; height: 48px; padding: 2px; }
+.exportar .exportar-boton .boton[aria-expanded="true"] { background: var(--azul-suave); color: var(--azul-oscuro); }
+.exportar .exportar-opciones {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  width: 220px;
+  padding: 4px;
+}
+.exportar .exportar-opciones .boton { justify-content: flex-start; }
+.exportar .exportar-opciones .boton:disabled { color: var(--texto-2); opacity: 0.6; cursor: default; }
+.exportar .exportar-opciones p {
+  margin: 4px 10px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+.exportar .exportar-opciones p:empty { margin: 0; }

@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { AvisoBorrado, Avisos } from "./Avisos";
 import { Compartir } from "./compartir/Compartir";
 import { Puerta } from "./compartir/Puerta";
+import { Exportar } from "./exportar/Exportar";
 import { Lienzo } from "./lienzo/Lienzo";
 import type { PostIt } from "./tablero/formato";
 import { operar, SALA, useSala } from "./tablero/tienda";
@@ -21,7 +22,10 @@ export function App() {
     <>
       {/* Al llegar el tablero compartido se monta de nuevo, para encuadrarlo. */}
       <Lienzo key={String(listo)} recuperado={recuperado} alBorrar={alBorrar} alPasarLimite={alPasarLimite} />
-      <Compartir />
+      <div className="arriba-derecha">
+        <Exportar />
+        <Compartir />
+      </div>
       <Avisos limite={limite} cerrarLimite={cerrarLimite}>
         {SALA && listo && motivo === "lleno" && (
           <div className="aviso">
